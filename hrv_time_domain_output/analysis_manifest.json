@@ -1,0 +1,34 @@
+{
+  "created_utc": "2026-08-29T11:17:20.472199+00:00",
+  "script_sha256": "d88862decabea457c55432c02048ca8a67302a9c79e03e703c0ce0e38bbed3f4",
+  "input_files": [
+    {
+      "path": "hrv_preprocess_output\\0727 chen_try\\rri_and_nni.csv",
+      "sha256": "94f7daab0c00a560a5261921b9a41319ff149f26c2763c4bdf60ab94e58b44b8"
+    }
+  ],
+  "decisions": {
+    "sdnn_ddof": 1,
+    "ci_method": "t",
+    "missing_block_policy": "complete_blocks"
+  },
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "figures_generated": [
+    "mean_rr_block_pre_ec.png",
+    "mean_rr_block_pre_eo.png",
+    "mean_rr_block_post_ec.png",
+    "mean_rr_block_post_eo.png",
+    "mean_rr_condition_level.png",
+    "sdnn_block_pre_ec.png",
+    "sdnn_block_pre_eo.png",
+    "sdnn_block_post_ec.png",
+    "sdnn_block_post_eo.png",
+    "sdnn_condition_level.png",
+    "rmssd_block_pre_ec.png",
+    "rmssd_block_pre_eo.png",
+    "rmssd_block_post_ec.png",
+    "rmssd_block_post_eo.png",
+    "rmssd_condition_level.png"
+  ]
+}

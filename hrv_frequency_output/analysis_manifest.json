@@ -1,0 +1,40 @@
+{
+  "created_utc": "2026-08-29T11:18:46.175689+00:00",
+  "script_sha256": "59f0db279491cef743689fda54fc70cf29d36be85cceb57ec6182a34a3885767",
+  "input_file": {
+    "path": "C:\\Users\\user\\OneDrive\\桌面\\HRV_V2.1\\hrv_time_domain_output\\validated_nni.csv",
+    "sha256": "a75ee5e5de1b6b4813636ea6205d9a79b963c10bc1699f1e0df9c6bcdba6b978"
+  },
+  "fixed_parameters": {
+    "resample_hz": 4.0,
+    "rest_nfft": 1024,
+    "rest_window": "hamming",
+    "task_fs": 4.0,
+    "task_window": "hamming",
+    "task_nperseg": 720,
+    "task_noverlap": 360,
+    "task_nfft": 4096,
+    "smooth_halfwidth_hz": 0.02,
+    "band_edges_hz": {
+      "LF": [
+        0.04,
+        0.15
+      ],
+      "HF": [
+        0.15,
+        0.4
+      ]
+    },
+    "max_interp_gap_beats": 3
+  },
+  "resolved_design_decisions": [
+    "Resting FFT uses a Hamming taper, same as Task, with window-power-corrected PSD scaling; this is independent of Task's 180s/nperseg=720 segment length.",
+    "VLF removed entirely (not resolvable at 120s or 180s epochs); Total_power = LF + HF.",
+    "Gaps of ineligible beats up to MAX_INTERP_GAP_BEATS (3) consecutive beats are linearly interpolated to keep the block contiguous; longer/edge gaps still exclude the whole block. RMSSD in hrv_time_domain.py was deliberately NOT changed to bypass its adjacent-pair gap check -- if more data should count there, raise hrv_preprocess.py's max_consecutive_artifacts instead, upstream."
+  ],
+  "design_decisions_still_open": [
+    "Block-level plots show one line per block index (EO1/EO2/EO3), each CI computed across participants; condition-level plots collapse each participant to one curve first, then compute CI across participants. Confirmed workable but not yet validated on real data."
+  ],
+  "python": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0"
+}
